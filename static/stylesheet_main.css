@@ -87,7 +87,7 @@ strong {
   margin: 13px;
 }
 
-itempreview,
+.itempreview,
 .one {
   width: 160px;
   height: 160px;
@@ -160,18 +160,14 @@ span.highlight {
   border-radius: 0px;
   width: 90%;
 }
-awardTitle {
+.award-title {
   font-weight: bolder;
 }
-awardDescription {
+.award-description {
   margin: 0px;
   margin-top: 2px;
   font-style: italic;
   font-size: small;
-}
-awardDescription::before {
-    content: "\a";
-    white-space: pre;
 }
 
 /*
@@ -249,16 +245,16 @@ awardDescription::before {
   border-radius: 5px;
 }
 
-.HOVER text {
+.HOVER .entry-text {
   position: relative;
   z-index: 5;
   transition: color var(--time);
 }
 
-.HOVER:hover text {
+.HOVER:hover .entry-text {
   color: #fff;
 }
-.HOVER span {
+.HOVER > span {
   border-radius: 100%;
   position: absolute;
   display: block;
@@ -272,15 +268,15 @@ awardDescription::before {
   transition: width var(--time), padding-top var(--time);
 }
 
-.HOVER:hover span {
+.HOVER:hover > span {
   width: calc(var(--width) * 2.25);
   padding-top: calc(var(--width) * 2.25);
 }
 
-.HOVER.FLASH:hover text {
+.HOVER.FLASH:hover .entry-text {
   color: black;
 }
-.HOVER.FLASH span {
+.HOVER.FLASH > span {
   background: #ff3b3b;
 }
 
