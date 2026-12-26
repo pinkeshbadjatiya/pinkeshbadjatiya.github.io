@@ -13,12 +13,12 @@
   </script>
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "Person",
       "name": "Pinkesh Badjatiya",
       "givenName": "Pinkesh",
       "familyName": "Badjatiya",
-      "url": "http://pinkeshbadjatiya.github.io",
+      "url": "https://pinkeshbadjatiya.github.io/",
       "jobTitle": "Machine Learning Researcher and Development Engineer",
       "alumniOf": "IIIT Hyderabad",
       "nationality": "Indian",
@@ -53,7 +53,6 @@
   <base target="_blank">
   <script src="https://kit.fontawesome.com/02fef37810.js" crossorigin="anonymous"></script> <!-- Font Awesome -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> <!-- jQuery       -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/<version>/showdown.min.js"></script>
 
   <script src="static/infer.js"></script> <!-- Infer JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/23.1.3/tween.umd.js"></script>
@@ -96,24 +95,30 @@
 
     var onImageLoad = function () {
       // Move image to top if small screen
-      if (screen.width < 760) {
+      if (window.innerWidth < 760) {
         var newParent = document.getElementById('col-image-mobile');
         var oldParent = document.getElementById('col-image');
-        while (oldParent.childNodes.length > 0) {
+        if (oldParent && newParent) {
+          while (oldParent.childNodes.length > 0) {
             newParent.appendChild(oldParent.childNodes[0]);
+          }
+          $(oldParent).remove();
+          $(newParent).show();
+          $(newParent).css("max-width", "300px");
         }
-        $(oldParent).remove();
-        $(newParent).show();
-        $(newParent).css("max-width", "300px");
       }
 
       var ele = document.getElementById("image-circle");
-      ele2 = $(".ripple-image")[0];
+      var ele2 = $(".ripple-image")[0];
+      if (!ele || !ele2) return;
+      var rect = ele.getBoundingClientRect();
+      var rippleHeight = rect.height * 0.98;
+      var rippleWidth = rect.width * 0.98;
       $(ele2).css("position", "absolute");
-      $(ele2).css("height", parseFloat($(ele).css("height")) * 0.98 + "px");
-      $(ele2).css("width", parseFloat($(ele).css("width")) * 0.98 + "px");
-      $(ele2).css("top", $(window).scrollTop() + parseFloat(ele.getBoundingClientRect().top) + parseFloat($(ele).css("height").slice(0, -2)) / 2 - parseFloat($(ele2).css("height").slice(0, -2)) / 2);
-      $(ele2).css("left", parseFloat(ele.getBoundingClientRect().left) + parseFloat($(ele).css("width").slice(0, -2)) / 2 - parseFloat($(ele2).css("width").slice(0, -2)) / 2);
+      $(ele2).css("height", rippleHeight + "px");
+      $(ele2).css("width", rippleWidth + "px");
+      $(ele2).css("top", $(window).scrollTop() + rect.top + (rect.height - rippleHeight) / 2);
+      $(ele2).css("left", $(window).scrollLeft() + rect.left + (rect.width - rippleWidth) / 2);
       $(ele2).css("z-index", -1);
       $(ele2).css("display", "flex");
     };
@@ -156,8 +161,8 @@
             I am currently working as a <em> Senior Software Engineer (AI/ML)</em> at &nbsp;<img src="images/google.png" style="border-radius:0px; width: 12px;">&nbsp; <a href="https://www.google.com/">Google</a> where I focus on building Agents and Agentic Solutions for complex problems.
           </p>
           <p>            
-            Prior to this, I worked as an Applied Scientist 2 with the <em> Search Technology Center India (STCI) AI Products team at &nbsp;<img src="images/microsoft.jpg" style="border-radius:0px; width: 12px;">&nbsp; <a href="https://www.microsoft.com/en-in/msidc">Microsoft (R&amp;D)</a> working on relevance and ranking systems for the PeopleAlsoAsk Experience.
-            I work on large-scale NLP recommendation systems that show relevant questions to Bing users while maximizing user engagement & experience. I work on mining signals from massive interaction data at Bing scale, building large-scale ML models, utilizing Machine Learning to distill information, and deploying them with Web-ready latency (<10ms).
+            Prior to this, I worked as an Applied Scientist 2 with the <em>Search Technology Center India (STCI) AI Products team</em> at &nbsp;<img src="images/microsoft.jpg" style="border-radius:0px; width: 12px;">&nbsp; <a href="https://www.microsoft.com/en-in/msidc">Microsoft (R&amp;D)</a> working on relevance and ranking systems for the PeopleAlsoAsk Experience.
+            I worked on large-scale NLP recommendation systems that show relevant questions to Bing users while maximizing user engagement &amp; experience. I worked on mining signals from massive interaction data at Bing scale, building large-scale ML models, utilizing Machine Learning to distill information, and deploying them with Web-ready latency (&lt;10ms).
           </p>
           <p>
             Prior to this, I worked with the <em>Media and Data Science Research (MDSR) Lab  - a BU embedded research group in Digital Marketing </em> at &nbsp;<img src="images/adobe.jpg" style="border-radius:0px; width: 12px;">&nbsp; <a
@@ -183,7 +188,7 @@
             I also completed my B.Tech with Honours in Computer Science and Engineering from IIIT Hyderabad.
           </p>
           <p>
-            I feel fortunate to have worked with some of the amazing folks from both Academia and Machine Learning Research. Just to thank a few folks; <a href="https://www.microsoft.com/en-us/research/people/gmanish/">Manish Gupta</a>, <a href="https://research.adobe.com/person/georgios-theocharous/">Georgios Theocharous</a>, <a href="https://in.linkedin.com/in/balaji-krishnamurthy-4241695">Balaji Krishnamurthy</a>, <a href="https://www.jsubramanian.com/">Jayakumar Subramanian</a>, <a href="https://in.linkedin.com/in/mausoomsarkar">Mausoom Sarkar</a>, <a href="https://research.adobe.com/person/niyati-chhaya/">Niyati Chhaya</a>, and <a href="https://irel.iiit.ac.in/vasu/index.html"/>Vasudeva Verma</a>. 
+            I feel fortunate to have worked with some of the amazing folks from both Academia and Machine Learning Research. Just to thank a few folks; <a href="https://www.microsoft.com/en-us/research/people/gmanish/">Manish Gupta</a>, <a href="https://research.adobe.com/person/georgios-theocharous/">Georgios Theocharous</a>, <a href="https://in.linkedin.com/in/balaji-krishnamurthy-4241695">Balaji Krishnamurthy</a>, <a href="https://www.jsubramanian.com/">Jayakumar Subramanian</a>, <a href="https://in.linkedin.com/in/mausoomsarkar">Mausoom Sarkar</a>, <a href="https://research.adobe.com/person/niyati-chhaya/">Niyati Chhaya</a>, and <a href="https://irel.iiit.ac.in/vasu/index.html">Vasudeva Varma</a>. 
           </p>
           <p>
             I spend most of my time reading books. I also spend my spare time pursuing my childhood passion; following
@@ -279,7 +284,7 @@
               <a href="https://www.adobe.com/"><i class="fas fa-link"></i> Adobe</a>
             </resourcelinks>
             <p>
-              I primarily work with Data Science, NLP, and Reinforcement Learning research. I also work towards building ML
+              I primarily worked with Data Science, NLP, and Reinforcement Learning research. I also worked towards building ML
               algorithms for production.
             </p>
           </text>
@@ -348,7 +353,7 @@
             <em>May 2018 - July 2018 (3 months)</em>
             <br>
             <resourcelinks>
-              <a href="http://www.goldmansachs.com/"><i class="fas fa-link"></i> Goldman Sachs</a>
+              <a href="https://www.goldmansachs.com/"><i class="fas fa-link"></i> Goldman Sachs</a>
             </resourcelinks>
             <p>
               Designed an algorithmic solution using constraint optimization in java and scala. Used TDD with OOP
@@ -425,8 +430,8 @@
             </resourcelinks>
             <p>
               Felicity Threads is the annual technical fest of IIIT Hyderabad. I was part of the team responsible for
-              maintaing the contest portals and the website for the fest. I was also a problem setter for the event
-              <em>Break-In CTF</em> and
+              maintaining the contest portals and the website for the fest. I was also a problem setter for the event
+              <em>Break-In CTF</em>.
             </p>
           </text>
         </td>
@@ -496,7 +501,7 @@
         </td>
         <td class="table_section__right awards_section__right">
           <awardTitle>
-            Featured in </em>&nbsp;<img src="images/adobe.jpg" style="border-radius:0px; width: 12px;">&nbsp; <em>Adobe Tech Blog</em>! -- <a href="https://medium.com/adobetech/india-hackathon-using-magix-to-secure-retailers-next-click-personalization-in-milliseconds-c38ce61545ac"><em>Blog</em></a>
+            Featured in &nbsp;<img src="images/adobe.jpg" style="border-radius:0px; width: 12px;">&nbsp; <em>Adobe Tech Blog</em>! -- <a href="https://medium.com/adobetech/india-hackathon-using-magix-to-secure-retailers-next-click-personalization-in-milliseconds-c38ce61545ac"><em>Blog</em></a>
           </awardTitle>
         </td>
       </tr>
@@ -733,7 +738,7 @@
             Jayakumar Subramaniam,
             Sriyash Poddar,
             Georgios Theocharous,
-            Balaji Krishnamurthy,            
+            Balaji Krishnamurthy
             <br>
             <em>(Submitted)</em>
           </text>
@@ -755,9 +760,9 @@
             <strong>Pinkesh Badjatiya</strong>,
             Mausoom Sarkar,
             Jayakumar Subramaniam,
-            Abhishek Sinha
+            Abhishek Sinha,
             Nikaash Puri,
-            Balaji Krishnamurthy,            
+            Balaji Krishnamurthy
             <br>
             <em>(Submitted)</em>
           </text>
@@ -1023,8 +1028,9 @@
             Siddharth Singh,
             Balaji Krishnamurthy
             <br>
-            <em>Published at <text class="red_highlight">Multidisciplinary Conference on Reinforcement Learning and Decision Making (RLDM2022) 2022 </text>
-            <em>Published at <text class="red_highlight">DeepRL Workshop, NeurIPS 2021 </text>
+            <em>Published at <text class="red_highlight">Multidisciplinary Conference on Reinforcement Learning and Decision Making (RLDM2022) 2022</text></em>
+            <br>
+            <em>Published at <text class="red_highlight">DeepRL Workshop, NeurIPS 2021</text></em>
             <br>
             <resourcelinks>
               <a href="https://www.dropbox.com/s/2vlvtvxvs4famji/NeurIPS_Camera_Ready___SQPG.pdf?dl=0"><i class="fas fa-link"></i> paper</a>
@@ -1052,8 +1058,9 @@
             <a href="https://irel.iiit.ac.in/vasu/">Dr. Vasudeva Varma</a>,
             <a href="http://faculty.iiitd.ac.in/~tanmoy">Dr. Tanmoy Chakraborty</a>
             <br>
-            <em>Tutorial Presented at <text class="red_highlight">WSDM, 2022 </text></em>
-            <em>Tutorial Presented at <text class="red_highlight">ECML-PKDD, 2021 </text></em>
+            <em>Tutorial Presented at <text class="red_highlight">WSDM, 2022</text></em>
+            <br>
+            <em>Tutorial Presented at <text class="red_highlight">ECML-PKDD, 2021</text></em>
             <br>
             <resourcelinks>
               <a href="https://2021.ecmlpkdd.org/?page_id=1705"><i class="fas fa-link"></i> ECML-PKDD 2021 Tutorial</a> /
@@ -1403,15 +1410,13 @@
           <span></span>
           <text>
             <h5 class="servicetitle">Graduate Teaching Assistant</h5>
-            <p>
-              <ul>
-                <li>Information Retrieval & Extraction (Monsoon 2018, Instructor: <a href="https://irel.iiit.ac.in/vasu/">Prof. Vasudeva Varma</a>)</li>
-                <li>NLP Applications (Spring 2018, Instructor: <a href="https://scholar.google.co.in/citations?user=sIvMnGQAAAAJ&hl=en">Prof. Manish Shrivastava</a>)</li>
-                <li>Statistical Methods in Artificial Intelligence (Monsoon 2017, Instructor: <a href="https://scholar.google.co.in/citations?hl=en&user=PVlBz8oAAAAJ">Prof. Vineet Gandhi</a>)</li>
-                <li>Data Structures (Spring 2017, <a href="https://www.iiit.ac.in/people/faculty/lini-thomas/">Prof. Lini Teresa Thomas</a>)</li>
-                <li>ITWS-1 (Monsoon 2016, <a href="https://www.iiit.ac.in/people/faculty/shatrunjay.rawat"> Prof. Shatrunjay Rawat</a>)</li>
-              </ul>
-            </p>
+            <ul>
+              <li>Information Retrieval &amp; Extraction (Monsoon 2018, Instructor: <a href="https://irel.iiit.ac.in/vasu/">Prof. Vasudeva Varma</a>)</li>
+              <li>NLP Applications (Spring 2018, Instructor: <a href="https://scholar.google.co.in/citations?user=sIvMnGQAAAAJ&hl=en">Prof. Manish Shrivastava</a>)</li>
+              <li>Statistical Methods in Artificial Intelligence (Monsoon 2017, Instructor: <a href="https://scholar.google.co.in/citations?hl=en&user=PVlBz8oAAAAJ">Prof. Vineet Gandhi</a>)</li>
+              <li>Data Structures (Spring 2017, <a href="https://www.iiit.ac.in/people/faculty/lini-thomas/">Prof. Lini Teresa Thomas</a>)</li>
+              <li>ITWS-1 (Monsoon 2016, <a href="https://www.iiit.ac.in/people/faculty/shatrunjay.rawat"> Prof. Shatrunjay Rawat</a>)</li>
+            </ul>
           </text>
         </td>
       </tr>
@@ -1436,8 +1441,11 @@
   </table>
   <div id="chatbot-container">
     <h2 id="donnaHeader">
-      <i class="fa fa-hat-wizard" title="I am Donna, your AI assitant to help you with any queries about Pinkesh! Think of me as your trusty sidekick, always ready with neutral and factual information. I promise I won't over-hype Pinkesh's abilities—I'll just help you navigate through his resume with ease. Let's get started!"></i>
-      &nbsp;&nbsp;Donna AI
+      <span>
+        <i class="fa fa-hat-wizard" title="I am Donna, your AI assistant to help you with any queries about Pinkesh! Think of me as your trusty sidekick, always ready with neutral and factual information. I promise I won't over-hype Pinkesh's abilities—I'll just help you navigate through his resume with ease. Let's get started!"></i>
+        &nbsp;&nbsp;Donna AI
+      </span>
+      <button id="donnaToggle" type="button" aria-label="Toggle Donna AI chat" title="Minimize/Expand chat">&minus;</button>
     </h2>
     <div id="chatbot"></div>
   </div>
@@ -1451,10 +1459,9 @@
 
     ELEMENTS.forEach((element, index) => {
       let addAnimation = false;
-      // On the last element in the page, add a listener to remove
+      // On elements with FLASH class, add a listener to remove
       // ---> animation-class when animation ends
-      if (element.classList[1] == "FLASH") {
-        g = element;
+      if (element.classList.contains("FLASH")) {
         element.addEventListener("animationend", e => {
           element.classList.remove(animatedClassName);
         });
@@ -1466,27 +1473,26 @@
         ELEMENTS_SPAN[index] = element.querySelector("span");
 
       element.addEventListener("mouseover", e => {
-        ELEMENTS_SPAN[index].style.left = e.pageX - element.offsetLeft + "px";
-        ELEMENTS_SPAN[index].style.top = e.pageY - element.offsetTop + "px";
+        if (!ELEMENTS_SPAN[index]) return;
+        const rect = element.getBoundingClientRect();
+        ELEMENTS_SPAN[index].style.left = (e.clientX - rect.left) + "px";
+        ELEMENTS_SPAN[index].style.top = (e.clientY - rect.top) + "px";
 
         // Add an animation-class to animate via CSS.
         if (addAnimation) element.classList.add(animatedClassName);
       });
 
       element.addEventListener("mouseout", e => {
-        ELEMENTS_SPAN[index].style.left = e.pageX - element.offsetLeft + "px";
-        ELEMENTS_SPAN[index].style.top = e.pageY - element.offsetTop + "px";
+        if (!ELEMENTS_SPAN[index]) return;
+        const rect = element.getBoundingClientRect();
+        ELEMENTS_SPAN[index].style.left = (e.clientX - rect.left) + "px";
+        ELEMENTS_SPAN[index].style.top = (e.clientY - rect.top) + "px";
       });
     });
 
-    // function scrollToBottom(divID) {
-    //   const div = document.getElementById(divID);
-    //   div.scrollTop = div.scrollHeight;
-    // }
-
-
+    // Save the original scrollTo before overriding to avoid infinite recursion
+    chat.scrollToOld = chat.scrollTo;
     chat.scrollTo = function (position) {
-      chat.scrollToOld = chat.scrollTo;
       if (position == 'end') {
           scrollToBottomOfChat();
       } else {
@@ -1494,19 +1500,35 @@
       }
     };
 
+    var isChatMinimized = false;
+
     function hideChatView() {
+      isChatMinimized = true;
       $("#chatbot").hide();
-      $("#donnaHeader").hide();
-      document.getElementById("chatbot-container").style.background = "transparent";
-      document.getElementById("chatbot-container").style.boxShadow = "";
-      
+      $("#chatbot-container").addClass("minimized");
+      $("#donnaToggle").html("+");
     }
 
     function showChatView() {
+      isChatMinimized = false;
       $("#chatbot").show();
-      $("#donnaHeader").show();
-      document.getElementById("chatbot-container").style.background = "";
-      document.getElementById("chatbot-container").style.boxShadow = "0px 0px 13px #888888";
+      $("#chatbot-container").removeClass("minimized");
+      $("#donnaToggle").html("&minus;");
+      chat.updateContainer();
+    }
+
+    function toggleChatView() {
+      if (isChatMinimized) {
+        showChatView();
+      } else {
+        hideChatView();
+      }
+    }
+
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
     }
 
     function getChatHistory() {
@@ -1520,9 +1542,9 @@
       var chatHistory = "";
       elements.forEach(function (element) {
         if (element.getAttribute("class").endsWith("bot") == true) {
-          chatHistory += "Answer: " + element.innerHTML.replace(/<[^>]*>?/gm, '') + "\n";
+          chatHistory += "Answer: " + element.textContent + "\n";
         } else {
-          chatHistory += "Question: " + element.innerHTML.replace(/<[^>]*>?/gm, '') + "\n";
+          chatHistory += "Question: " + element.textContent + "\n";
         }
       });
 
@@ -1530,65 +1552,39 @@
     }
 
     $(document).ready(function () {
+        // Ensure ripple image is positioned even if profile photo was already cached
+        var profileImg = document.getElementById("image-circle");
+        if (profileImg && profileImg.complete) {
+          onImageLoad();
+        }
+        $(window).on("resize", onImageLoad);
 
-        // Create the h1 element
-        // const h1 = document.createElement("h1");
-        // h1.setAttribute("id", "donnaHeader");
-        // h1.textContent = "DonnaAI";
-        // const containerDiv = document.getElementById("chatbot");
-        // containerDiv.prepend(h1);
+        $("#donnaHeader").on("click", function () {
+          toggleChatView();
+        });
 
-
-        //Add Text saying 'Hi there!', with a typing delay of 500ms
-        // chat.addBubble({ type: 'text', value: 'Ask DonnaAI anything about Pinkesh?', class: 'bot', delay: 500 }, function () {
-
-          //After initial bubble is presented, ask the user for her name
-
-        chat.addBubble({ type: 'text', value: 'You can ask any question, AI is guaranteed to be neural & factual! For e.g, Is Pinkesh proficient in Machine Learning?', class: 'bot', delay: 0 });
+        chat.addBubble({ type: 'text', value: 'You can ask any question, AI is guaranteed to be neutral & factual! For e.g, Is Pinkesh proficient in Machine Learning?', class: 'bot', delay: 0 });
         scrollToBottomOfChat();
 
         //Show the input container
         chat.showInput(function(input){
-          chat.addBubble({ type: 'text', value: input, class: 'human', delay: 0 });
+          var trimmedInput = (input || "").trim();
+          if (!trimmedInput) return;
+          chat.addBubble({ type: 'text', value: escapeHtml(trimmedInput), class: 'human', delay: 0 });
           scrollToBottomOfChat();
           var thisChatHistory = getChatHistory();
-          askDonnaTheAssistant(input, thisChatHistory, chat);
-
+          askDonnaTheAssistant(trimmedInput, thisChatHistory, chat);
         });
 
-        // add a placeholder to the input container
-        var inputBox = document.getElementById("cb-input-container").children[0];
-        // inputBox.placeholder = "Ask DonnaAI anything about Pinkesh?";
-
-        // Show or hide the chat conversation when the user clicks on the input container
-        inputBox.addEventListener("click", function() {
+        // Minimize by default on small mobile screens so the page content isn't covered
+        if (window.innerWidth <= 600) {
+          hideChatView();
+        } else {
           showChatView();
-        });
-
-        // Hide the chat conversation when the user clicks outside the input container
-        function handleClickOutside(event) {
-          const div = document.getElementById('chatbot');
-          if (!div.contains(event.target)) {
-              // alert('Clicked outside the div!'); // You can replace this alert with any other JavaScript code
-              // hideChatView();
-
-            }
-          }
-        document.addEventListener('click', handleClickOutside);
-
+        }
 
         // Scroll to the end
-        chat.scrollTo("end")
-
-        // Hide the chat window by default
-        // hideChatView();
-        showChatView();
-
-        // After 3 seconds, try to scroll the chat window 
-        setTimeout(function() {
-          chat.scrollTo("end");
-        }, 3000);
-
+        chat.scrollTo("end");
     });
 
   </script>

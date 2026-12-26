@@ -1,61 +1,64 @@
 function cleanLlmOutputForDisplay(llm_output) {
-        // var converter = new showdown.Converter(),
-        // htmlText = converter.makeHtml(text);
-//     text = text.replace(/\n/g, "<br/>"); // .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+    if (typeof llm_output !== 'string') {
+        return "Sorry, I am unable to answer your question at the moment. Please try again later.";
+    }
 
-    // strip to remove trailing spaces
-    llm_output = llm_output.trim();
+    // Escape raw HTML first to prevent XSS, then restore safe formatting tags
+    const div = document.createElement('div');
+    div.textContent = llm_output.trim();
+    let safeOutput = div.innerHTML;
+
+    // Restore allowed <b>, <strong>, <i>, <em>, and <br> tags emitted by the LLM
+    safeOutput = safeOutput.replace(/&lt;(\/?)(b|strong|i|em)&gt;/gi, '<$1$2>');
+    safeOutput = safeOutput.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
 
     // Replace **text** with <strong>text</strong>
-    llm_output = llm_output.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    safeOutput = safeOutput.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
     // Replace \n with <br>
-    llm_output = llm_output.replace(/\n/g, '<br>');
+    safeOutput = safeOutput.replace(/\n/g, '<br>');
 
-    return llm_output;
+    return safeOutput;
 }
 
 
 function scrollToBottomOfChat() {
-    var all_divs = document.querySelectorAll(".cb-segment");
-    var lastDiv = all_divs[all_divs.length - 1];
-    lastDiv.scrollIntoView();
+    var cbFlow = document.getElementById("cb-flow");
+    if (cbFlow) {
+        cbFlow.scrollTop = cbFlow.scrollHeight;
+    }
 }
 
 
 function askDonnaTheAssistant(userQuestion, chatHistory, chatObj) {
-
-    /*
-    // Read the text from the website
-    const bodyHTML = document.querySelector('body').innerHTML;
-    var processedText = cleanHTML(bodyHTML);
-    console.log(processedText);
-    */
-
-    // Read the text from the file "data/PinkeshBadjatiya___grounding.txt" and once we get a response, call the askLlmTheAssistant function
-    var processedText = "";
-    const file_name = "/data/Pinkesh_Badjatiya___grounding.txt";
+    // Read the text from the grounding file and once we get a response, call askLlmTheAssistant
+    const file_name = "data/Pinkesh_Badjatiya___grounding.txt";
     fetch(file_name)
-        .then(response => response.text())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load grounding context: " + response.status);
+            }
+            return response.text();
+        })
+        .then(websiteContext => {
+            return askLlmTheAssistant(userQuestion, websiteContext, chatHistory);
+        })
         .then(text => {
-            processedText = text
-
-            console.log(processedText);
-
-            const websiteContext = processedText;
-
-            // once you have the answer, call a function to display it on the website
-            askLlmTheAssistant(userQuestion, websiteContext, chatHistory).then(text => {
-                console.log(text);
-                text = cleanLlmOutputForDisplay(text);
-                console.log(cleanLlmOutputForDisplay);
-                chatObj.addBubble({ type: 'text', value: text, class: 'bot', delay: 0 });
-                scrollToBottomOfChat();
-
-                return text;
+            const formattedText = cleanLlmOutputForDisplay(text);
+            chatObj.addBubble({ type: 'text', value: formattedText, class: 'bot', delay: 0 });
+            scrollToBottomOfChat();
+            return formattedText;
+        })
+        .catch(error => {
+            console.error('Error in askDonnaTheAssistant:', error);
+            chatObj.addBubble({
+                type: 'text',
+                value: "Sorry, I am unable to answer your question at the moment. Please try again later.",
+                class: 'bot',
+                delay: 0
             });
+            scrollToBottomOfChat();
         });
-
 }
 
 function cleanHTML(html) {
@@ -242,28 +245,14 @@ async function askLlmTheAssistant(userQuestion, websiteContent, chatHistory) {
         "X-Title": "Pinkesh Badjatiya Homepage"
     };
     
-	// const data = generatePrompt(userQuestion, websiteContent, chatHistory);
-	// const data = generatePromptGemini(userQuestion, websiteContent, chatHistory);
 	const data = generatePromptRouterGemini(userQuestion, websiteContent, chatHistory);
-	
-	console.log(data);
 
-
-	// const token = decryptToken('IAQFGAQGSUECWgBcUllARBtWAFlJXgdHX1RYUAMFR1IQCEtWAAQBWllEUQ==', 'badjatiya');
-	
 	//////////////////////////////////////
 	//// Open Router
 	//////////////////////////////////////
-	const token = decryptToken('IAQFGAQGSQoKTw4WRxdFRBtTB1JXXlMXXktWUlkACQUWXB9XUFhWCVVHCkpYBwUGUgUXXE5UAVkGWAJFCEoCVFFQCFFNC0lRVVVTWwVMDEk=', "badjatiya")
+	const token = decryptToken('IAQFGAQGSQoKTw4WRxdFRBtTB1JXXlMXXktWUlkACQUWXB9XUFhWCVVHCkpYBwUGUgUXXE5UAVkGWAJFCEoCVFFQCFFNC0lRVVVTWwVMDEk=', "badjatiya");
     headers["Authorization"] = `${token}`;
 
-	//////////////////////////////////////
-	//// gemini token
-	//////////////////////////////////////
-	// const token = decryptToken('IygeCzINKjEpARE9Ly8zBjwkFgAyWC8gHgwVICk2BzAcJCBVPQgL', 'badjatiya');
- //    headers["X-goog-api-key"] = `${token}`;
-
-	
 	try {
         const response = await fetch(url, {
             method: 'POST',
@@ -275,17 +264,25 @@ async function askLlmTheAssistant(userQuestion, websiteContent, chatHistory) {
         });
 
         if (!response.ok) {
-            // throw new Error('Network response was not ok');
-            console.log('ERROR: Network response was not ok');
+            console.error('ERROR: Network response was not ok:', response.status);
             return "Sorry, I am unable to answer your question at the moment. Please try again later.";
         }
 
         const jsonResponse = await response.json();
-        const generatedText = jsonResponse.choices[0].message.content;
+        const generatedText = jsonResponse &&
+            jsonResponse.choices &&
+            jsonResponse.choices[0] &&
+            jsonResponse.choices[0].message &&
+            jsonResponse.choices[0].message.content;
+
+        if (!generatedText) {
+            return "Sorry, I am unable to answer your question at the moment. Please try again later.";
+        }
         return generatedText;
 
     } catch (error) {
         console.error('There was a problem with the fetch operation:', error);
+        return "Sorry, I am unable to answer your question at the moment. Please try again later.";
     }
 }
 
