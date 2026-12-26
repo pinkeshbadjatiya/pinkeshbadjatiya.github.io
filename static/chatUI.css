@@ -19,7 +19,6 @@
 }
 #cb-container *:focus {
   outline: none;
-  inline: none;
 }
 #cb-container * {
   box-sizing: border-box;

@@ -243,7 +243,6 @@ awardDescription::before {
   --width: 100%;
   --time: 0.7s;
   position: relative;
-  border: 10px;
   color: black;
   background: #fff;
   overflow: hidden;
